@@ -2,7 +2,7 @@
 
 A reading list tracker. Search for books (Open Library API), save them to a personal list, set a reading status, and keep notes.
 
-**Live app:** PASTE-YOUR-RENDER-URL-HERE
+**Live app:** https://shelf-db.onrender.com/
 
 **Target users:** students and casual readers who want one simple place to track what they read.
 
