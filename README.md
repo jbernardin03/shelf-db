@@ -44,7 +44,7 @@ The tables are created automatically on startup from `schema.sql`.
 I used vanilla JavaScript on the frontend because the app has one page and a few interactions, so a framework would add build steps without adding value. Express serves both the API and the static files, so there is one deployment. The backend is split into routes, controllers, and models so each file has one job: routes map URLs, controllers handle requests and validation, and models hold the SQL. The database has two tables: `users` and `books`, where each book belongs to a user through a foreign key, so every query is scoped by `user_id`. I chose Open Library because it needs no API key.
 
 ### Challenges
-EDIT THIS: write about a real problem you hit. Ideas: getting cookies to work after deploying (secure cookies and `trust proxy`), connecting to the Render database with SSL, or making sure users can only edit their own books.
+Ensuring that the neon database properly compiles and deploys. At first it was a bit rocky but I was able to get it.
 
 ### Learning Outcomes
 I learned how a request travels from the browser through a route and controller to the database and back, how password hashing and token-based sessions work, how to call a third-party API from the server, and how environment variables keep secrets out of the repository.
