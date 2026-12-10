@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shelf - your reading list</title>
+  <meta name="description" content="Search for books and keep a personal reading list." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <h1>Shelf</h1>
+    <nav id="user-nav" aria-label="Account" hidden>
+      <span id="user-email"></span>
+      <button type="button" id="logout-btn" class="secondary">Log out</button>
+    </nav>
+  </header>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <main id="main">
+    <!-- Logged-out view -->
+    <section id="auth-section" aria-labelledby="auth-title">
+      <h2 id="auth-title">Keep track of what you read</h2>
+      <p>Search for any book, save it to your list, and update your progress as you go.</p>
+      <form id="auth-form" novalidate>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+
+        <label for="password">Password (8+ characters)</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+
+        <div class="row">
+          <button type="submit" id="login-btn">Log in</button>
+          <button type="button" id="register-btn" class="secondary">Create account</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Logged-in view -->
+    <div id="app-section" hidden>
+      <section aria-labelledby="search-title">
+        <h2 id="search-title">Find a book</h2>
+        <form id="search-form" class="row" role="search">
+          <label for="search-input" class="visually-hidden">Search by title or author</label>
+          <input id="search-input" type="search" placeholder="Title or author" required />
+          <button type="submit">Search</button>
+        </form>
+        <ul id="results" class="grid" aria-label="Search results"></ul>
+      </section>
+
+      <section aria-labelledby="list-title">
+        <h2 id="list-title">My reading list</h2>
+        <ul id="library" class="grid" aria-label="My books"></ul>
+        <p id="empty" hidden>Your list is empty. Search for a book above and add it.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Book data from <a href="https://openlibrary.org">Open Library</a>.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
